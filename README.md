@@ -3,7 +3,6 @@
 Climb steep terrain, control your pitch in mid-air, grab coins, and stretch every drop of fuel to set a new distance record right in your browser [0.1.3].
 
 **[Play Hillbound Live](https://github.io)**
-![Uploading image.png…]()
 
 ## Overview
 
