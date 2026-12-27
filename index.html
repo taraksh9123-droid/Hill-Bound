@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hillbound | Off-road ascent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">HB</span>
+        <div>
+          <p class="eyebrow">OFF-ROAD ARCADE</p>
+          <h1>Hillbound</h1>
+        </div>
+      </div>
+      <div class="run-status">
+        <span class="status-dot"></span>
+        <span id="statusText">RUN IN PROGRESS</span>
+      </div>
+      <button class="restart-button" id="restartButton" type="button"><span>↻</span> Restart</button>
+    </header>
+
+    <section class="game-frame" aria-label="Hillbound game">
+      <canvas id="gameCanvas"></canvas>
+      <div class="hud">
+        <div class="hud-group">
+          <div class="metric-card distance-card">
+            <span class="metric-label">DISTANCE</span>
+            <strong><span id="distanceValue">000</span><small> m</small></strong>
+          </div>
+          <div class="metric-card coin-card">
+            <span class="metric-label">COINS</span>
+            <strong><span class="coin-icon">●</span><span id="coinValue">0</span></strong>
+          </div>
+          <div class="metric-card level-card">
+            <span class="metric-label">LEVEL</span>
+            <strong><span id="levelValue">1</span></strong>
+          </div>
+          <div class="metric-card airtime-card">
+            <span class="metric-label">AIR TIME</span>
+            <strong><span id="airTimeValue">0.0</span><small> s</small></strong>
+          </div>
+          <div class="speed-card">
+            <div class="speed-heading"><span>SPEED</span><span>KM/H</span></div>
+            <div class="speed-readout"><strong id="speedValue">000</strong><span>MAX 220</span></div>
+            <div class="speed-track"><span id="speedBar"></span></div>
+          </div>
+        </div>
+        <div class="fuel-card">
+          <div class="fuel-heading"><span>FUEL</span><strong id="fuelValue">100%</strong></div>
+          <div class="fuel-track"><span id="fuelBar"></span></div>
+        </div>
+      </div>
+      <div class="center-message" id="centerMessage">
+        <span class="message-kicker">READY TO CLIMB?</span>
+        <strong>Keep your wheels<br>on the ground.</strong>
+        <span class="message-hint">D to accelerate · A / D to tilt in air</span>
+      </div>
+      <div class="controls-hint"><span>A</span> REVERSE / TILT FORWARD <span>D</span> ACCELERATE / TILT BACK</div>
+      <div class="mobile-controls" aria-label="Touch controls">
+        <button class="control-button brake" data-control="brake" type="button">◀<small>REVERSE</small></button>
+        <button class="control-button gas" data-control="gas" type="button">▶<small>GAS</small></button>
+      </div>
+      <div class="game-over" id="gameOver">
+        <span class="message-kicker">RUN COMPLETE</span>
+        <strong id="gameOverTitle">OUT OF FUEL</strong>
+        <span id="gameOverStats">You reached 0 m</span>
+        <button class="play-again" id="playAgain" type="button">Ride again <span>↗</span></button>
+      </div>
+    </section>
+
+    <footer class="bottom-bar">
+      <div><span class="footer-label">BEST RUN</span><strong><span id="bestValue">000</span> m</strong></div>
+      <div class="tip"><span class="tip-mark">i</span> Land softly to preserve momentum</div>
+      <div class="version">MOUNTAIN 01 <span>·</span> 1.0</div>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
